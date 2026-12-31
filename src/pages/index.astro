@@ -5,13 +5,11 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Socials from "@/components/Socials.astro";
 import LinkButton from "@/components/LinkButton.astro";
-import Card from "@/components/Card.astro";
-import Hr from "@/components/Hr.astro";
+import PostRow from "@/components/PostRow.astro";
 import getSortedPosts from "@/utils/getSortedPosts";
 import IconRss from "@/assets/icons/IconRss.svg";
 import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import { SITE } from "@/config";
-import { SOCIALS } from "@/constants";
 
 const posts = await getCollection("blog");
 
@@ -23,92 +21,69 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
 <Layout>
   <Header />
   <main id="main-content" data-layout="index">
-    <section id="hero" class="pt-8 pb-6">
-      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
-        My personal blog
+    <section id="hero" class="pt-10 pb-4 sm:pt-14">
+      <h1 class="text-3xl font-bold sm:text-4xl">
+        Hi, I'm Mateusz Kiersnowski
       </h1>
-      <a
-        target="_blank"
-        href="/rss.xml"
-        class="inline-block"
-        aria-label="rss feed"
-        title="RSS Feed"
-      >
-        <IconRss
-          width={20}
-          height={20}
-          class="scale-125 stroke-accent stroke-3"
-        />
-        <span class="sr-only">RSS Feed</span>
-      </a>
-
-      <p>
-        Hello everyone! Welcome to my blog where I share thoughts and ideas on
-        various topics. I created this space to document my journey as a
-        developer and track my learning process along the way.
-      </p>
-      <p class="mt-2">
-        I'll be posting about interesting and useful concepts I've recently
-        discovered.
-      </p>
-      <p class="mt-2">
-        Feel free to browse through my blog posts or explore
-        <LinkButton
+      <p class="mt-5 leading-7">
+        Software engineer at <a
           class="underline decoration-dashed underline-offset-4 hover:text-accent"
+          href="https://creotech.pl/">Creotech Instruments</a
+        >, a Polish space company. I do backend and DevOps, and write here about
+        what I set up, what broke and what I learned.
+      </p>
+      <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <LinkButton
+          class="underline decoration-dashed underline-offset-4"
           href="/about"
         >
-          About
-        </LinkButton> section for more info about me :).
-      </p>
-      {
-        // only display if at least one social link is enabled
-        SOCIALS.length > 0 && (
-          <div class="mt-4 flex flex-col sm:flex-row sm:items-center">
-            <div class="mr-2 mb-1 whitespace-nowrap sm:mb-0">Social Links:</div>
-            <Socials />
-          </div>
-        )
-      }
+          More about me
+        </LinkButton>
+        <div class="flex items-center">
+          <Socials />
+          <LinkButton
+            href="/rss.xml"
+            class="p-2 hover:rotate-6 sm:p-1"
+            title="RSS Feed"
+          >
+            <IconRss
+              class="inline-block size-6 scale-125 stroke-accent stroke-2 sm:scale-110"
+            />
+            <span class="sr-only">RSS Feed</span>
+          </LinkButton>
+        </div>
+      </div>
     </section>
-
-    <Hr />
 
     {
       featuredPosts.length > 0 && (
-        <>
-          <section id="featured" class="pt-12 pb-6">
-            <h2 class="text-2xl font-semibold tracking-wide">Featured</h2>
-            <ul>
-              {featuredPosts.map(data => (
-                <Card variant="h3" {...data} />
-              ))}
-            </ul>
-          </section>
-          {recentPosts.length > 0 && <Hr />}
-        </>
-      )
-    }
-
-    {
-      recentPosts.length > 0 && (
-        <section id="recent-posts" class="pt-12 pb-6">
-          <h2 class="text-2xl font-semibold tracking-wide">Recent Posts</h2>
-          <ul>
-            {recentPosts.map(
-              (data, index) =>
-                index < SITE.postPerIndex && <Card variant="h3" {...data} />
-            )}
+        <section id="featured" class="w-full pt-10">
+          <h2 class="text-2xl font-semibold tracking-wide">Featured</h2>
+          <ul class="mt-2 divide-y divide-dashed divide-border">
+            {featuredPosts.map(post => (
+              <PostRow {...post} />
+            ))}
           </ul>
         </section>
       )
     }
 
-    <div class="my-8 text-center">
-      <LinkButton href="/posts/">
-        All Posts
-        <IconArrowRight class="inline-block" />
-      </LinkButton>
-    </div>
+    <section id="recent-posts" class="w-full pt-10 pb-16">
+      <div class="flex items-baseline justify-between gap-4">
+        <h2 class="text-2xl font-semibold tracking-wide">Recent Posts</h2>
+        <LinkButton href="/posts/" class="whitespace-nowrap">
+          See all
+          <IconArrowRight class="inline-block" />
+        </LinkButton>
+      </div>
+      <ul class="mt-2 divide-y divide-dashed divide-border">
+        {
+          recentPosts
+            .slice(0, SITE.postPerIndex)
+            .map(post => <PostRow {...post} />)
+        }
+      </ul>
+    </section>
   </main>
   <Footer />
 </Layout>
