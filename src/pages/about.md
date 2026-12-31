@@ -2,44 +2,50 @@
 layout: ../layouts/AboutLayout.astro
 title: "Hi, I'm Mateusz"
 ---
-I'm a software engineer currently working at [Creotech Instruments](https://creotech.pl/) focusing mostly on Backend and DevOps in which 
-I'm most interested in. 
 
-I hold a Master’s degree in **Software, Business Processes, and Database Engineering**, earned at the 
-[Polish-Japanese Academy of Information Technology](https://www.pja.edu.pl/en/). 
+I'm a software engineer at [Creotech Instruments](https://creotech.pl/). I work mostly on platform engineering
+and deployments, with a background in backend development.
 
-Prior to this, I completed my Bachelor's degree in **Aerospace and Satellite Engineering** at the 
-[Warsaw Military University of Technology](https://www.wojsko-polskie.pl/wat/en/), which gave me a solid technical 
-foundation and a unique interdisciplinary perspective.
+I hold a Master's degree in **Software, Business Processes, and Database Engineering** from the
+[Polish-Japanese Academy of Information Technology](https://www.pja.edu.pl/en/), where I graduated with distinction.
+My thesis compared the performance and features of time series databases, using satellite telemetry as the data.
 
-
-## Tech Stack
-I have hands-on experience with the following technologies:
-- **Languages**: Python, Rust, Java, Bash
-- **Frameworks**: Django, FastAPI, Pytest, Spring Boot
-- **Databases**: PostgreSQL, MongoDB, TimescaleDB, QuestDB, InfluxDB, Redis
-- **Tools**: Docker, Kubernetes, Terraform, Ansible, Prometheus, Grafana, Git, Gitlab CI/CD,
-Jira, Github
-
-## Setup
-
-I use **Arch Linux** as my main operating system. In my opinion, it provides a much better environment for 
-software development compared to Windows due to its flexibility and community-driven nature.
-Although I’ve considered trying MacOS in the future, I haven’t had the chance to try it yet.
-
-Previously, I utilized the **i3 window manager**, but I recently switched to **vanilla GNOME**. 
-Its simplicity, user-friendly design, and ability to work seamlessly "out of the box" won me over. 
-For those interested, my configuration files can be found in my 
-[public dotfiles repository](https://github.com/Ganji00/dotfiles-git) on GitHub.
-
+Before that, I completed a Bachelor's degree in **Aerospace and Satellite Engineering** at the
+[Warsaw Military University of Technology](https://www.wojsko-polskie.pl/wat/en/). It gave me a broad technical
+background and a lot of context about satellites.
 
 ## Work
 
-At my current position, in addition to other responsibilities, I have the opportunity to collaboratively manage 
-(with my amazing team) the **on-premises infrastructure** for our internal solutions. 
-This has been an incredible learning experience, as it allowed me to deepen my knowledge in 
-**Infrastructure as Code (IaC)**, Linux administration, and DevOps practices.
+Most of my work is **platform engineering and deployments**: I build the infrastructure and tooling other engineers use,
+and get software running on our servers.
 
-Switching entirely to **Linux** on my personal computer was undoubtedly influenced by managing Linux systems at work 
-and by the guidance of my team leader, a true Linux enthusiast. Thanks to his mentorship, 
-I’ve grown to appreciate the flexibility, power, and elegance of Linux systems.
+- **GitLab**: I run our self-hosted instance for about 100 engineers, including upgrades, shared runners and CI/CD
+  pipelines for the teams.
+- **Observability**: I deploy and maintain our Grafana stack: Prometheus, Loki, Tempo and Alloy.
+- **Deployments**: I deploy services to on-premises Linux servers with Docker and Ansible, and write shared Ansible roles
+  used across the company.
+
+I also worked on the ground segment for the **MikroGlob** satellites.
+
+I do this with an amazing team. My team leader, a true Linux enthusiast, is a big part of why I switched entirely to
+Linux on my personal computer too.
+
+You can find more about my work on [LinkedIn](https://www.linkedin.com/in/mateusz-kiersnowski).
+
+## Tech Stack
+
+- **Languages**: Python, Rust, Bash
+- **Frameworks**: Django, FastAPI, Pytest
+- **Databases**: PostgreSQL, TimescaleDB, QuestDB, InfluxDB, MongoDB, Redis
+- **Infrastructure**: Linux, Docker, Kubernetes, Terraform, Ansible, Proxmox, Vault
+- **Observability**: Grafana, Prometheus, Loki, Tempo, Alloy
+- **Tools**: Git, GitLab CI/CD, GitHub, Jira
+
+## Setup
+
+- **System**: Arch Linux with vanilla GNOME. I used the i3 window manager before, but GNOME is simple and works out of
+  the box.
+- **Editor**: Zed as my main editor, Neovim for quick edits.
+- **AI**: Claude Code.
+
+My configuration files are in my [public dotfiles repository](https://github.com/Ganji00/dotfiles-git) on GitHub.
