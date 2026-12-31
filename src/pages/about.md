@@ -9,7 +9,7 @@ I hold a Master’s degree in **Software, Business Processes, and Database Engin
 [Polish-Japanese Academy of Information Technology](https://www.pja.edu.pl/en/). 
 
 Prior to this, I completed my Bachelor's degree in **Aerospace and Satellite Engineering** at the 
-[Warsaw University of Technology](https://www.wojsko-polskie.pl/wat/en/), which gave me a solid technical 
+[Warsaw Military University of Technology](https://www.wojsko-polskie.pl/wat/en/), which gave me a solid technical 
 foundation and a unique interdisciplinary perspective.
 
 
@@ -43,9 +43,3 @@ This has been an incredible learning experience, as it allowed me to deepen my k
 Switching entirely to **Linux** on my personal computer was undoubtedly influenced by managing Linux systems at work 
 and by the guidance of my team leader, a true Linux enthusiast. Thanks to his mentorship, 
 I’ve grown to appreciate the flexibility, power, and elegance of Linux systems.
-
-
-<div>
-  <img src="/dev.svg" class="sm:w-1/2 mx-auto" alt="coding dev illustration">
-</div>
-

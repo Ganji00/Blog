@@ -4,7 +4,7 @@ export const SITE = {
   profile: "",
   desc: "Personal blog of Mateusz Kiersnowski. I write about software development, technology, and my personal projects.",
   title: "Mateusz Kiersnowski",
-  ogImage: "astropaper-og.jpg",
+  ogImage: "", // empty: use the generated /og.png
   lightAndDarkMode: true,
   postPerIndex: 4,
   postPerPage: 4,

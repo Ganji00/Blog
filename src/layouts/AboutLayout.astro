@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import portrait from "@/assets/portrait.jpg";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
@@ -20,7 +22,22 @@ const { frontmatter } = Astro.props;
   <Breadcrumb />
   <main id="main-content">
     <section id="about" class="prose mb-28 max-w-3xl prose-img:border-0">
-      <h1 class="text-2xl tracking-wider sm:text-3xl">{frontmatter.title}</h1>
+      <div class="not-prose mt-4 mb-8 flex items-center gap-5 sm:gap-6">
+        <Image
+          src={portrait}
+          alt={`Portrait of ${SITE.author}`}
+          width={128}
+          height={128}
+          layout="fixed"
+          loading="eager"
+          class="shrink-0 rounded-full border-2 border-border"
+        />
+        <h1
+          class="text-2xl font-bold tracking-wider text-foreground sm:text-3xl"
+        >
+          {frontmatter.title}
+        </h1>
+      </div>
       <slot />
     </section>
   </main>
