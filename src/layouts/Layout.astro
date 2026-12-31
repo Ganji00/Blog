@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from "astro:transitions";
 import { SITE } from "@/config";
+import { SOCIALS } from "@/constants";
 import "@/styles/global.css";
 
 const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
@@ -15,6 +16,7 @@ export interface Props {
   pubDatetime?: Date;
   modDatetime?: Date | null;
   scrollSmooth?: boolean;
+  schemaType?: "WebSite" | "ProfilePage";
 }
 
 const {
@@ -27,25 +29,49 @@ const {
   pubDatetime,
   modDatetime,
   scrollSmooth = false,
+  schemaType,
 } = Astro.props;
 
 const socialImageURL = new URL(ogImage, Astro.url);
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  headline: `${title}`,
-  image: `${socialImageURL}`,
-  datePublished: `${pubDatetime?.toISOString()}`,
-  ...(modDatetime && { dateModified: modDatetime.toISOString() }),
-  author: [
-    {
-      "@type": "Person",
-      name: `${author}`,
-      ...(profile && { url: profile }),
-    },
-  ],
+const person = {
+  "@type": "Person",
+  name: author,
+  url: profile || new URL("/about/", Astro.site).href,
+  sameAs: SOCIALS.map(({ href }) => href).filter(href =>
+    href.startsWith("https://")
+  ),
 };
+
+/** Only posts, the home page and the about page describe themselves */
+const getStructuredData = () => {
+  if (pubDatetime) {
+    return {
+      "@type": "BlogPosting",
+      headline: title.replace(` | ${SITE.title}`, ""),
+      description,
+      image: socialImageURL.href,
+      url: canonicalURL,
+      datePublished: pubDatetime.toISOString(),
+      ...(modDatetime && { dateModified: modDatetime.toISOString() }),
+      author: [person],
+    };
+  }
+  if (schemaType === "WebSite") {
+    return {
+      "@type": "WebSite",
+      name: SITE.title,
+      description,
+      url: canonicalURL,
+      author: person,
+    };
+  }
+  if (schemaType === "ProfilePage") {
+    return { "@type": "ProfilePage", url: canonicalURL, mainEntity: person };
+  }
+};
+
+const structuredData = getStructuredData();
 ---
 
 <!doctype html>
@@ -97,11 +123,18 @@ const structuredData = {
     <meta property="twitter:image" content={socialImageURL} />
 
     <!-- Google JSON-LD Structured data -->
-    <script
-      type="application/ld+json"
-      is:inline
-      set:html={JSON.stringify(structuredData)}
-    />
+    {
+      structuredData && (
+        <script
+          type="application/ld+json"
+          is:inline
+          set:html={JSON.stringify({
+            "@context": "https://schema.org",
+            ...structuredData,
+          })}
+        />
+      )
+    }
 
     <!-- Enable RSS feed auto-discovery  -->
     <!-- https://docs.astro.build/en/recipes/rss/#enabling-rss-feed-auto-discovery -->

@@ -14,7 +14,7 @@ description:
   A quick guide on how to setup Renovate on self-hosted GitLab instance for automatic dependency updates.
 ---
 
-# Intro
+## Intro
 
 Keeping dependencies up to date is a boring but necessary task. 
 It's always easier to update dependencies regularly than to do a big update after a long time. Moreover,
@@ -26,7 +26,7 @@ We really like it because it’s highly configurable and it officially supports 
 
 In this post, I’ll share how to set up Renovate on self-hosted GitLab and a few lessons learned.
 
-# How to set up Renovate?
+## How to set up Renovate?
 
 It's nice that Renovate supports GitLab self-hosted providing a template project [renovate-runner](https://GitLab.com/GitLab-com/gl-infra/renovate/renovate-runner)
 that can be used to run Renovate in your instance. The project contains all necessary files to run Renovate using Docker.
@@ -119,7 +119,7 @@ This configuration will be used by default on every repository. You might overri
 
 Now we can move to bot and schedule set up.
 
-## Setting up GitLab bot
+### Setting up GitLab bot
 
 I’m not sure why the Renovate docs don’t clearly explain (or maybe I just missed it) how to set up a 
 GitLab bot for automated runs. You’ll want this to avoid ending up with hundreds of open MRs assigned to you.
@@ -149,13 +149,13 @@ This token will be our RENOVATE_GITHUB_COM_TOKEN.
 
 It's also nice to add an avatar for a created renovate service account, this can be done in users tab on GitLab's admin panel.
 
-## Create a scheduled pipeline
+### Create a scheduled pipeline
 
 To run renovate automatically, we need to setup a schedule pipeline runs. Moreover, we need to set up
  a few environment variables to run it as a previously created bot.
 
 1. Setup Renovate Necessary CI/CD variables. To do so, go to Settings > CI/CD > Variables > Add variable.
-- RENOVATE_TOKEN: <fill up the token from [previous step](#setting-up-GitLab-bot)>
+- RENOVATE_TOKEN: <fill up the token from [previous step](#setting-up-gitlab-bot)>
 - RENOVATE_GITHUB_COM_TOKEN: <fill up the Github token\>
 
 You can mark them as Masked and hidden to improve security.
@@ -164,7 +164,7 @@ You can mark them as Masked and hidden to improve security.
 time zone and preferred Interval Pattern. I would suggest running it every week at midnight. Target branch should be `main`. 
 Save the changes.
 
-## Run it!
+### Run it!
 
 With the current configuration, renovate will run on every repo it has access to. This means that a created Renovate bot needs
 to be added to all repositories or groups that you want it to run on. This can be done in [Users menu](https://docs.GitLab.com/user/project/members). 
@@ -175,7 +175,7 @@ Renovate will now create an onboarding MR on every repo it has access to. Furthe
 
 You can check the pipeline logs for `INFO: Autodiscovered repositories...` To check on what repositories Renovate has run.
 
-# Lessons learned
+## Lessons learned
 
 `RENOVATE_GITHUB_COM_TOKEN` is still needed on self‑hosted GitLab. Renovate queries GitHub for release notes, 
 changelogs, and compare links, and unauthenticated requests hit strict rate limits; 

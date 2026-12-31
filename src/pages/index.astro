@@ -18,7 +18,7 @@ const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
 const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
 ---
 
-<Layout>
+<Layout schemaType="WebSite">
   <Header />
   <main id="main-content" data-layout="index">
     <section id="hero" class="pt-10 pb-4 sm:pt-14">

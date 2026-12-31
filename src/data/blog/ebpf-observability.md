@@ -17,7 +17,7 @@ description:
   I heard about eBPF profiling at a meetup, and the next day I had a PoC running with Grafana Alloy, Pyroscope and Beyla.
 ---
 
-# Intro
+## Intro
 
 Last Thursday I went to [SysOps/DevOps Warszawa MeetUp #88](https://www.sysopspolska.pl/event/sysops-devops-warszawa-meetup-88/).
 The first talk, *"eBPF - 4 filar observability"* by Szymon Warda, went over the three classic observability pillars
@@ -32,7 +32,7 @@ The next day I went straight in and built a PoC at work. After that we ran a pil
 Mission Control team at Creotech Instruments. This post is a summary of what I set up, what surprised me,
 and what still needs work.
 
-# What is eBPF, in short
+## What is eBPF, in short
 
 eBPF lets you run small, sandboxed programs inside the Linux kernel. The kernel checks each program before
 loading it (the verifier), so it can't crash the kernel or loop forever. The programs attach to hooks such as
@@ -47,7 +47,7 @@ For observability this means:
 
 The application doesn't know any of this is happening. That's the whole point.
 
-# The stack
+## The stack
 
 I didn't want to run a pile of new agents, so everything goes through [Grafana Alloy](https://grafana.com/docs/alloy/latest/):
 
@@ -74,7 +74,7 @@ The two Alloy components that matter here:
 - [`beyla.ebpf`](https://grafana.com/docs/alloy/latest/reference/components/beyla/beyla.ebpf/), Beyla
   (OpenTelemetry eBPF Instrumentation) running inside Alloy. It produces RED metrics and spans for HTTP, gRPC and SQL.
 
-# Why Alloy surprised me
+## Why Alloy surprised me
 
 Before this, our host monitoring was the usual set: `node_exporter` and `cAdvisor` as separate containers on every
 host, each with its own config and its own scrape job in Prometheus. It worked, but it was one more thing to keep in sync.
@@ -107,7 +107,7 @@ prometheus.remote_write "default" {
 This is where most of the time savings came from. Adding eBPF on top was a few more blocks in a file I
 already had, not a new agent to deploy.
 
-# Setting it up on Docker
+## Setting it up on Docker
 
 Our services run on plain Docker hosts, no Kubernetes. Alloy needs a lot of access to load eBPF programs and
 see other containers' processes, so the container runs privileged in the host PID namespace:
@@ -137,7 +137,7 @@ services:
 `privileged: true` is the lazy option. For a PoC it was fine. For production, the `pyroscope.ebpf` docs list the
 exact capabilities you need if you want to drop it.
 
-## Profiles
+### Profiles
 
 `discovery.docker` finds the containers, and a relabel rule turns the container name into `service_name`,
 so each service shows up separately in Pyroscope:
@@ -172,7 +172,7 @@ pyroscope.write "default" {
 
 That's it. A few minutes after Alloy restarted, flame graphs for every container showed up in Grafana.
 
-## RED metrics and traces
+### RED metrics and traces
 
 Beyla discovers processes by the ports they listen on. It exports metrics as scrape targets, and traces go
 through the regular `otelcol` pipeline to Tempo:
@@ -215,7 +215,7 @@ otelcol.exporter.otlp "tempo" {
 }
 ```
 
-# The pilot with Mission Control
+## The pilot with Mission Control
 
 The Mission Control team runs services written in Python and Rust. They were a good first team because we didn't
 need anything from them: no code changes and no redeploys. I rolled Alloy out on their hosts and showed them the dashboards.
@@ -226,7 +226,7 @@ decide on bucket boundaries. Beyla saw the traffic and the numbers were there.
 
 The feedback was positive, which is what you want from a pilot. It also gave me arguments to roll it out more widely.
 
-# The Python 3.14 issue
+## The Python 3.14 issue
 
 One thing didn't work out of the box. For services running on **Python 3.14**, the Python frames were missing
 from the profiles. Alloy logged errors like:
@@ -245,7 +245,7 @@ before you spend an evening debugging your own setup like I did.
 
 Rust services just worked. Native code is the easy case for an eBPF profiler, as long as the binaries have symbols.
 
-# Correlating everything: not done yet
+## Correlating everything: not done yet
 
 This is the part that will take the most time. Having profiles, metrics, traces and logs in one Grafana is
 nice. Jumping between them in one click is the real goal, and that needs some work.
@@ -279,7 +279,7 @@ So eBPF gets you surprisingly far, but for full correlation some app-side OpenTe
 needed. I'd treat eBPF as the baseline that covers every service from day one, with the SDK added
 where a team wants more detail.
 
-# Lessons learned
+## Lessons learned
 
 **Go from talk to PoC fast.** The day after the meetup I still remembered everything from the talk and was
 excited about it. A week later it would have been another item on my "to try someday" list.
@@ -295,7 +295,7 @@ thread state), and those change between versions. New runtime releases can break
 
 **Privileged containers are a PoC shortcut.** Fine for a pilot, but for production, trim it down to the specific capabilities.
 
-# Closing
+## Closing
 
 Not bad for something I barely knew a week ago. Thanks to Szymon Warda for the talk,
 and to the SysOps/DevOps Polska organisers for running the meetup.

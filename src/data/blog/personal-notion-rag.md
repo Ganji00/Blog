@@ -15,7 +15,7 @@ description:
   A small weekend project — a local, private RAG over my Notion notes, exposed to Claude Code as an MCP server.
 ---
 
-# Intro
+## Intro
 
 I keep most of my personal notes in Notion. Project ideas, reading notes, snippets, half-finished thoughts.
 The problem with growing notes is that finding the right one becomes harder than writing a new one. Notion's
@@ -32,7 +32,7 @@ A few constraints I set for myself:
 - **No custom UI.** Claude Code already gives me a great chat interface. Building another one made no sense.
 - **MCP-first.** Expose the search as an MCP tool, let Claude Code do the talking.
 
-# How it works
+## How it works
 
 The pipeline is small and boring, which is exactly what I wanted.
 
@@ -66,7 +66,7 @@ On the query side, the MCP server exposes two tools:
 
 That's it. No reranking, no hybrid search, no auto-discovery, no cron job. Just enough to be useful.
 
-# A few lessons
+## A few lessons
 
 **Local embeddings are fine for personal use.** I was worried `nomic-embed-text` would be too weak,
 but for my volume of notes the recall is good enough that I don't notice. If I needed better Polish
@@ -88,7 +88,7 @@ server, no React app I'd have to maintain. The boundary is small and the value i
 `search_notion` returned a short chunk was satisfying. The two-tool design fell out naturally — I
 didn't have to engineer prompts for it.
 
-# What I deliberately left out
+## What I deliberately left out
 
 This isn't a finished product, it's a tool I use. The things I considered and skipped:
 
@@ -102,7 +102,7 @@ This isn't a finished product, it's a tool I use. The things I considered and sk
 
 All of these would be reasonable, none of them solve a problem I currently have.
 
-# Is this better than Notion's official MCP?
+## Is this better than Notion's official MCP?
 
 Honestly, for most people, no. Notion has its own MCP connector that does semantic search over your
 workspace, and it's a faster path to "ask Claude about my notes". I kept this project because:
@@ -115,7 +115,7 @@ workspace, and it's a faster path to "ask Claude about my notes". I kept this pr
 The last point is probably the real reason. Reading about RAG is one thing, wiring up Ollama + Qdrant +
 the Notion API + MCP yourself makes the trade-offs concrete in a way blog posts can't.
 
-# Closing
+## Closing
 
 The repo lives at `~/CodeWork/ai/personal-notion-rag` on my machine. It's about 400 lines of Python
 across five files, and it does exactly one thing. That's the kind of project I enjoy most — small enough
